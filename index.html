@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Report</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Form Input BBM KRP</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- ✅ Favicon untuk Browser, Mobile, dan Desktop -->
+  <link rel="icon" type="image/png" sizes="16x16" href="https://i.postimg.cc/3rVQZSTb/Logo-pertamina-emd.jpg">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://i.postimg.cc/3rVQZSTb/Logo-pertamina-emd.jpg">
+  <link rel="icon" type="image/png" sizes="48x48" href="https://i.postimg.cc/3rVQZSTb/Logo-pertamina-emd.jpg">
+  <link rel="icon" type="image/png" sizes="64x64" href="https://i.postimg.cc/3rVQZSTb/Logo-pertamina-emd.jpg">
+  <link rel="icon" type="image/png" sizes="180x180" href="https://i.postimg.cc/3rVQZSTb/Logo-pertamina-emd.jpg">
+  <link rel="shortcut icon" href="https://i.postimg.cc/3rVQZSTb/Logo-pertamina-emd.jpg" type="image/png">
+</head>
+
+<!-- FRAME ATAS - HEADER, FILTER DAN DOWNLOAD -->
+<div class="report-top-frame">
+
+  <!-- JUDUL REPORT -->
+  <div class="report-top-header">
+    <div class="report-title">
+      <h2>REPORT DATA BBM</h2>
+      <span>Fuel Efficiency Monitoring System</span>
+    </div>
+
+    <!-- TOMBOL AKSI -->
+    <div class="report-top-actions">
+      <button onclick="loadReport()" class="btn-refresh-report">
+        🔄 Refresh Data
+      </button>
+
+      <button onclick="pilihDownloadExcel()" class="btn-download-report">
+        ⬇️ Download Excel
+      </button>
+    </div>
+  </div>
+
+  <!-- FILTER PENCARIAN -->
+  <div class="report-top-filter">
+
+    <div class="report-filter-item">
+      <label>Dari:</label>
+      <input type="date" id="filterDateFrom">
+    </div>
+
+    <div class="report-filter-item">
+      <label>Sampai:</label>
+      <input type="date" id="filterDateTo">
+    </div>
+
+    <div class="report-filter-item">
+      <label>KRP Nopol:</label>
+      <input type="text" id="filterNopol"
+             placeholder="Cari KRP Nopol">
+    </div>
+
+    <div class="report-filter-item">
+      <label>Driver:</label>
+      <input type="text" id="filterDriver"
+             placeholder="Cari Nama Driver">
+    </div>
+
+    <div class="report-filter-actions">
+      <button onclick="applyFilter()" class="btn-filter-report">
+        🔍 Filter
+      </button>
+
+      <button onclick="resetFilter()" class="btn-reset-report">
+        ♻️ Reset
+      </button>
+    </div>
+
+  </div>
+
+</div>
+
+
+
+<!-- FRAME REPORT 3D -->
+<div id="report3D">
+
+  <!-- FRAME KIRI -->
+  <div class="report-frame frame-left">
+    <div class="frame-content">
+      <table class="report-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Fungsi</th>
+            <th>WKP</th>
+            <th>Discription</th>
+          </tr>
+        </thead>
+        <tbody id="reportLeftBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- FRAME TENGAH -->
+  <div class="report-frame frame-center">
+    <div class="frame-content">
+      <table class="report-table">
+        <thead>
+          <tr>
+            <th>Driver</th>
+            <th>KRP-Nopol</th>
+            <th>KM awal</th>
+            <th>KM akhir</th>
+            <th>Real perjalanan</th>
+            <th>Rasio BBM (L)</th>
+            <th>QTY (L)</th>
+            <th>Create reservation</th>
+            <th>Rasio BBM terinput</th>
+            <th>Jam submit</th>
+            <th>Jam update</th>
+          </tr>
+        </thead>
+        <tbody id="reportCenterBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- FRAME KANAN -->
+  <div class="report-frame frame-right">
+    <div class="frame-content">
+      <table class="report-table">
+        <thead>
+          <tr>
+            <th>Tempat Pengisian</th>
+            <th>Foto KM</th>
+            <th>Foto Bukti</th>
+          </tr>
+        </thead>
+        <tbody id="reportRightBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- =================================
+     LOADING AWAL REPORT BBM
+================================= -->
+
+<div id="initialReportLoader" class="initial-report-loader">
+
+  <div class="initial-loader-card">
+
+    <div class="initial-loader-logo">
+      <img src="https://i.postimg.cc/NMRDPgT5/GS-dispacer.jpg">
+    </div>
+
+    <h2>FUEL EFFICIENCY MONITORING SYSTEM</h2>
+
+    <p>GENERAL SERVICE PERTAMINA JAMBI</p>
+
+    <div class="initial-spinner"></div>
+
+    <h3 id="initialLoaderText">
+      Menghubungkan ke database...
+    </h3>
+
+    <div class="initial-progress">
+      <div class="initial-progress-bar"></div>
+    </div>
+
+    <span>Mohon tunggu, sedang memuat data laporan BBM</span>
+
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/exceljs/dist/exceljs.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>

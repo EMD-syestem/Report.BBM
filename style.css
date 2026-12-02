@@ -1,0 +1,1076 @@
+/* =========================================
+   FRAME ATAS REPORT - GLASSMORPHISM 3D
+========================================= */
+
+.report-top-frame {
+  position: relative;
+  width: 94vw;
+  max-width: 1900px;
+
+  /* POSISI FRAME DITURUNKAN 50PX */
+  margin: 70px auto 0;
+
+  padding: 18px 25px;
+  box-sizing: border-box;
+
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,0.13),
+    rgba(30,60,100,0.12),
+    rgba(255,255,255,0.04)
+  );
+
+  border: 1px solid rgba(255,255,255,0.28);
+  border-top: 2px solid rgba(255,255,255,0.5);
+  border-radius: 15px;
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  box-shadow:
+    0 15px 30px rgba(0,0,0,0.45),
+    inset 0 2px 5px rgba(255,255,255,0.18),
+    inset 0 -3px 8px rgba(0,0,0,0.25);
+
+  transform: perspective(1200px) rotateX(2deg);
+  z-index: 5;
+}
+
+/* GARIS CAHAYA ATAS */
+.report-top-frame::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 4%;
+  width: 92%;
+  height: 2px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0,220,255,0.9),
+    rgba(255,255,255,0.8),
+    rgba(0,220,255,0.9),
+    transparent
+  );
+
+  box-shadow: 0 0 12px rgba(0,220,255,0.7);
+}
+
+/* =========================================
+   HEADER DAN TOMBOL AKSI
+========================================= */
+
+.report-top-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 18px;
+}
+
+.report-title h2 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-shadow: 0 0 12px rgba(0,200,255,0.5);
+}
+
+.report-title span {
+  display: block;
+  margin-top: 5px;
+  color: #9edff5;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+}
+
+.report-top-actions {
+  display: flex;
+  gap: 12px;
+}
+
+/* =========================================
+   TOMBOL 3D
+========================================= */
+
+.report-top-frame button {
+  padding: 10px 17px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.3);
+
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 12px;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 5px 0 rgba(0,0,0,0.35),
+    0 8px 15px rgba(0,0,0,0.3),
+    inset 0 1px 2px rgba(255,255,255,0.3);
+
+  transition: all 0.2s ease;
+}
+
+.report-top-frame button:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.2);
+}
+
+.report-top-frame button:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 rgba(0,0,0,0.4);
+}
+
+.btn-refresh-report {
+  background: linear-gradient(145deg,#087fbd,#064d83);
+}
+
+.btn-download-report {
+  background: linear-gradient(145deg,#159c69,#08603f);
+}
+
+.btn-filter-report {
+  background: linear-gradient(145deg,#087fbd,#064d83);
+}
+
+.btn-reset-report {
+  background: linear-gradient(145deg,#65758b,#344357);
+}
+
+/* =========================================
+   FILTER REPORT
+========================================= */
+
+.report-top-filter {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.3fr 1.3fr auto;
+  align-items: end;
+  gap: 12px;
+
+  padding-top: 15px;
+  border-top: 1px solid rgba(255,255,255,0.18);
+}
+
+.report-filter-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.report-filter-item label {
+  color: #b8eaff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.report-filter-item input {
+  width: 100%;
+  min-width: 0;
+  height: 37px;
+
+  padding: 0 10px;
+  box-sizing: border-box;
+
+  color: #ffffff;
+  background: rgba(0,15,35,0.65);
+
+  border: 1px solid rgba(100,200,255,0.35);
+  border-radius: 6px;
+  outline: none;
+}
+
+.report-filter-item input:focus {
+  border-color: #00d9ff;
+  box-shadow: 0 0 10px rgba(0,217,255,0.35);
+}
+
+.report-filter-item input::placeholder {
+  color: #91a9bd;
+}
+
+.report-filter-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .report-top-frame {
+    width: 96%;
+    margin-top: 15px;
+    padding: 15px;
+    transform: none;
+  }
+
+  .report-top-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .report-top-filter {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .report-filter-actions {
+    grid-column: 1 / -1;
+  }
+}
+
+/* =========================================
+   HP
+========================================= */
+
+@media (max-width: 480px) {
+  .report-top-header {
+    gap: 12px;
+  }
+
+  .report-title h2 {
+    font-size: 19px;
+  }
+
+  .report-top-actions {
+    width: 100%;
+  }
+
+  .report-top-actions button {
+    flex: 1;
+    padding: 9px 5px;
+    font-size: 10px;
+  }
+
+  .report-top-filter {
+    grid-template-columns: 1fr;
+  }
+
+  .report-filter-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+
+/* ==================================================
+   GLOBAL & BACKGROUND
+================================================== */
+body {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+
+  font-family: "Inter", sans-serif;
+  color: var(--text-primary, #e0f0ff);
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(3, 9, 20, 0.48) 0%,
+      rgba(5, 12, 25, 0.30) 45%,
+      rgba(3, 8, 18, 0.68) 100%
+    ),
+    radial-gradient(
+      ellipse at 50% 15%,
+      rgba(30, 110, 190, 0.25),
+      transparent 65%
+    ),
+    radial-gradient(
+      ellipse at 50% 90%,
+      rgba(40, 150, 220, 0.22),
+      transparent 60%
+    ),
+    url("https://raw.githubusercontent.com/EMD-syestem/MNT-Projek--indoper/main/web.jpg");
+
+  background-color: #070d18;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  background-attachment: fixed;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* CAHAYA BAGIAN BAWAH */
+body::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 22vh;
+
+  background:
+    linear-gradient(
+      to top,
+      rgba(40, 150, 230, 0.18),
+      rgba(40, 120, 200, 0.06) 40%,
+      transparent 100%
+    );
+
+  pointer-events: none;
+  z-index: 0;
+}
+
+
+/* ==================================================
+   AREA PEMBUNGKUS REPORT
+   POSISI TENGAH LAYAR
+================================================== */
+#reportSection {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  display: flex !important;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+
+  padding: 0 2vw 45px;
+
+  box-sizing: border-box;
+
+  background: transparent !important;
+  border: none;
+  box-shadow: none;
+}
+
+#reportSection.hidden {
+  display: none !important;
+}
+
+/* ==================================================
+   TIGA FRAME REPORT 3D
+   POSISI TENGAH DAN TINGGI
+================================================== */
+#report3D {
+  position: relative;
+
+  width: 94vw;
+  max-width: 1900px;
+  min-width: 0;
+
+  height: clamp(460px, 62dvh, 760px);
+  min-height: 460px;
+
+  display: grid;
+  grid-template-columns: 18% 64% 18%;
+  align-items: stretch;
+
+  perspective: 1400px;
+  overflow: visible;
+
+  padding: 10px 5px;
+  box-sizing: border-box;
+
+  /* MENAIKKAN KETIGA FRAME MENDEKATI HEADER */
+  margin: 35px auto 0;
+}
+
+/* ==================================================
+   DASAR FRAME KACA
+================================================== */
+.report-frame {
+  position: relative;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+
+  background: linear-gradient(
+    145deg,
+    rgba(190, 225, 255, .34),
+    rgba(45, 105, 190, .22),
+    rgba(120, 195, 255, .30)
+  );
+
+  border: 2px solid rgba(190, 230, 255, .75);
+  border-radius: 13px;
+
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+
+  box-shadow:
+    0 15px 35px rgba(0, 10, 35, .38),
+    0 0 20px rgba(0, 145, 255, .28),
+    inset 0 1px 2px rgba(255, 255, 255, .65),
+    inset 0 -8px 20px rgba(0, 55, 130, .18);
+
+  transition:
+    transform .35s ease,
+    box-shadow .35s ease,
+    border-color .35s ease;
+}
+
+/* PANTULAN CAHAYA KACA */
+.report-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, .38) 0%,
+    rgba(255, 255, 255, .08) 22%,
+    transparent 45%,
+    rgba(90, 190, 255, .12) 100%
+  );
+
+  opacity: .8;
+}
+
+/* GARIS CAHAYA ATAS */
+.report-frame::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 8%;
+  width: 84%;
+  height: 1px;
+  z-index: 1;
+  pointer-events: none;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, .95),
+    transparent
+  );
+
+  box-shadow: 0 0 12px rgba(120, 220, 255, .8);
+}
+
+/* ==================================================
+   FRAME KIRI
+================================================== */
+.frame-left {
+  z-index: 1;
+
+  transform:
+    perspective(900px)
+    rotateY(13deg)
+    translateZ(-5px);
+
+  transform-origin: right center;
+
+  border-left: 12px solid rgba(150, 220, 255, 0.65) !important;
+  border-top: 4px solid rgba(255, 255, 255, 0.85) !important;
+  border-bottom: 12px solid rgba(0, 25, 55, 0.95) !important;
+
+  box-shadow:
+    inset 20px 0 30px -15px rgba(150, 220, 255, 0.5),
+    -12px 15px 25px rgba(0, 0, 0, 0.65),
+    -3px 0 12px rgba(100, 200, 255, 0.3);
+}
+
+/* ==================================================
+   FRAME TENGAH
+================================================== */
+.frame-center {
+  z-index: 3;
+
+  transform: translateZ(25px);
+
+  background: linear-gradient(
+    145deg,
+    rgba(220, 240, 255, .30),
+    rgba(70, 135, 220, .24),
+    rgba(170, 220, 255, .28)
+  );
+
+  border-top: 4px solid rgba(255, 255, 255, 0.85) !important;
+  border-bottom: 12px solid rgba(0, 25, 55, 0.95) !important;
+
+  box-shadow:
+    0 18px 40px rgba(0, 10, 40, .42),
+    0 0 25px rgba(0, 160, 255, .38),
+    inset 0 1px 3px rgba(255, 255, 255, .7);
+}
+
+/* ==================================================
+   FRAME KANAN
+================================================== */
+.frame-right {
+  z-index: 1;
+
+  transform:
+    perspective(900px)
+    rotateY(-13deg)
+    translateZ(-5px);
+
+  transform-origin: left center;
+
+  border-right: 12px solid rgba(150, 220, 255, 0.65) !important;
+  border-top: 4px solid rgba(255, 255, 255, 0.85) !important;
+  border-bottom: 12px solid rgba(0, 25, 55, 0.95) !important;
+
+  box-shadow:
+    inset -20px 0 30px -15px rgba(150, 220, 255, 0.5),
+    12px 15px 25px rgba(0, 0, 0, 0.65),
+    3px 0 12px rgba(100, 200, 255, 0.3);
+}
+
+
+/* ==================================================
+   HOVER FRAME 3D - POSISI TETAP / ANTI GOYANG
+================================================== */
+
+/* FRAME KIRI */
+.frame-left:hover {
+  transform:
+    perspective(900px)
+    rotateY(13deg)
+    translateZ(-5px);
+
+  border-color: rgba(190, 230, 255, 0.75) !important;
+}
+
+/* FRAME TENGAH */
+.frame-center:hover {
+  transform: translateZ(25px);
+
+  box-shadow:
+    0 18px 40px rgba(0, 10, 40, .42),
+    0 0 25px rgba(0, 160, 255, .38),
+    inset 0 1px 3px rgba(255, 255, 255, .7);
+}
+
+/* FRAME KANAN */
+.frame-right:hover {
+  transform:
+    perspective(900px)
+    rotateY(-13deg)
+    translateZ(-5px);
+
+  border-color: rgba(190, 230, 255, 0.75) !important;
+}
+
+/* MATIKAN ANIMASI TRANSFORM */
+.report-frame {
+  transition:
+    box-shadow .25s ease,
+    border-color .25s ease;
+
+  transform-style: preserve-3d;
+}
+
+/* ==================================================
+   AREA SCROLL DAN TABEL
+================================================== */
+.frame-content {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: auto;
+  box-sizing: border-box;
+
+  scrollbar-width: thin;
+  scrollbar-color: #76d7ff rgba(10, 50, 100, .15);
+}
+
+
+/* ==================================================
+   TABEL REPORT - KONTRAS TINGGI
+================================================== */
+
+.report-frame .report-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+
+  color: #102b49;
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ==================================================
+   HEADER TABEL - NAVY BLUE METALLIC
+================================================== */
+
+.report-frame th {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+
+  height: 52px;
+  padding: 9px 6px;
+
+  background: linear-gradient(
+    180deg,
+    #28649a 0%,
+    #174b7c 48%,
+    #0c3158 100%
+  );
+
+  color: #ffffff !important;
+
+  border: 1px solid rgba(155, 215, 255, 0.55);
+  border-bottom: 2px solid #72d5ff;
+
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.45px;
+  line-height: 1.5;
+
+  text-align: center;
+  text-transform: uppercase;
+
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.65),
+    0 0 5px rgba(120, 210, 255, 0.25);
+
+  box-shadow:
+    0 4px 10px rgba(0, 20, 55, 0.35),
+    inset 0 1px 1px rgba(255, 255, 255, 0.35);
+}
+
+/* GARIS CAHAYA HEADER */
+.report-frame th::after {
+  content: "";
+  display: block;
+  height: 1px;
+  width: 75%;
+  margin: 4px auto 0;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(160, 230, 255, 0.9),
+    transparent
+  );
+}
+
+/* 1. KUNCI TINGGI BARIS */
+.report-frame td {
+  height: 60px;
+  min-height: 60px;
+  max-height: 60px;
+  box-sizing: border-box;
+  padding: 4px 6px; /* Padding atas/bawah dikurangi jadi 4px */
+  
+  background: rgba(239, 248, 255, 0.96);
+  color: #102b49 !important;
+  border: 1px solid rgba(55, 110, 160, 0.30);
+  
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1.2;
+  text-align: center;
+  vertical-align: middle;
+  
+  /* Potong teks panjang */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* 2. KUNCI TINGGI TR */
+.report-frame tbody tr {
+  height: 60px; 
+}
+
+/* 3. PERKECIL FOTO & HILANGKAN MARGIN BAWAH */
+.report-frame td img {
+  max-width: 70px;
+  max-height: 38px; /* DIPERKECIL agar totalnya tidak melebihi 60px */
+  object-fit: cover;
+  display: block; /* Mencegah ada spasi kosong di bawah gambar */
+  margin: 0 auto;
+  border-radius: 6px;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 30, 70, 0.35);
+}
+
+/* BARIS SELANG-SELING */
+.report-frame tbody tr:nth-child(even) td {
+  background: rgba(211, 232, 250, 0.97);
+}
+
+/* HOVER BARIS */
+.report-frame tbody tr:hover td {
+  background: #b9e5ff !important;
+  color: #00264b !important;
+  font-weight: 800;
+
+  box-shadow:
+    inset 0 0 0 1px rgba(20, 125, 210, 0.35),
+    inset 0 0 12px rgba(255, 255, 255, 0.8);
+}
+/* ==================================================
+   SCROLLBAR KACA
+================================================== */
+.frame-content::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.frame-content::-webkit-scrollbar-track {
+  background: rgba(10, 50, 100, .15);
+  border-radius: 10px;
+}
+
+.frame-content::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    #b8f0ff,
+    #42a9ed,
+    #1769bd
+  );
+
+  border-radius: 10px;
+  box-shadow: 0 0 8px rgba(100, 210, 255, .6);
+}
+
+/* ==================================================
+   RESPONSIVE MONITOR BESAR
+================================================== */
+@media (min-width: 1600px) {
+  #reportSection {
+    padding-top: 0;
+  }
+
+  #report3D {
+    width: 94vw;
+
+    height: clamp(520px, 66dvh, 820px);
+    min-height: 520px;
+
+    /* JARAK LEBIH DEKAT KE HEADER */
+    margin: 40px auto 0;
+  }
+}
+
+/* ==================================================
+   RESPONSIVE LAPTOP
+================================================== */
+@media (min-width: 901px) and (max-width: 1599px) {
+  #reportSection {
+    padding-top: 0;
+  }
+
+  #report3D {
+    width: 94vw;
+
+    height: clamp(420px, 58dvh, 680px);
+    min-height: 420px;
+
+    /* JARAK LEBIH DEKAT KE HEADER */
+    margin: 35px auto 0;
+  }
+}
+
+/* ==================================================
+   RESPONSIVE TABLET DAN HP
+================================================== */
+@media (max-width: 900px) {
+  #reportSection {
+    min-height: auto;
+
+    padding: 30px 10px;
+
+    justify-content: flex-start;
+  }
+
+  #report3D {
+    width: 100%;
+    max-width: 100%;
+
+    grid-template-columns: 1fr;
+
+    height: auto;
+    min-height: 0;
+
+    gap: 15px;
+    padding: 5px;
+
+    margin-top: 20px;
+
+    overflow: visible;
+    perspective: none;
+  }
+
+  .report-frame {
+    min-height: 250px;
+    height: 300px;
+
+    transform: none !important;
+
+    border-radius: 10px;
+
+    border: 2px solid rgba(190, 230, 255, .75) !important;
+  }
+
+  .frame-content {
+    overflow: auto;
+  }
+
+  .report-frame .report-table {
+    font-size: 10px;
+  }
+}
+
+/* ==================================================
+   RESPONSIVE HP KECIL
+================================================== */
+@media (max-width: 480px) {
+  #reportSection {
+    padding: 20px 8px;
+  }
+
+  #report3D {
+    gap: 12px;
+    margin-top: 15px;
+  }
+
+  .report-frame {
+    height: 280px;
+    min-height: 230px;
+  }
+
+  .report-frame .report-table {
+    font-size: 9px;
+  }
+}
+
+/* =========================================
+   SINKRONISASI SCROLLBAR HANYA DI KANAN
+========================================= */
+
+/* Sembunyikan scrollbar di frame kiri dan tengah */
+.frame-left .frame-content,
+.frame-center .frame-content {
+  overflow-y: hidden !important; /* Mematikan scrollbar vertikal */
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+}
+
+.frame-left .frame-content::-webkit-scrollbar,
+.frame-center .frame-content::-webkit-scrollbar {
+  display: none; /* Chrome/Safari */
+}
+
+/* Pastikan frame kanan tetap memiliki scrollbar yang terlihat */
+.frame-right .frame-content {
+  overflow-y: scroll !important; 
+  scrollbar-width: thin;
+  scrollbar-color: #76d7ff rgba(10, 50, 100, .15);
+}
+
+/* Desain scrollbar di frame kanan agar lebih futuristik */
+.frame-right .frame-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.frame-right .frame-content::-webkit-scrollbar-track {
+  background: rgba(10, 50, 100, .3);
+  border-radius: 10px;
+}
+
+.frame-right .frame-content::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #b8f0ff, #42a9ed, #1769bd);
+  border-radius: 10px;
+  box-shadow: 0 0 8px rgba(100, 210, 255, .6);
+}
+
+
+/* =========================================
+   EXCEL DOWNLOAD LOADER
+========================================= */
+
+#excelDownloadLoader {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(2, 10, 25, 0.78);
+  backdrop-filter: blur(7px);
+}
+
+#excelDownloadLoader .loader-overlay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 260px;
+  padding: 30px 40px;
+  border: 1px solid rgba(0, 180, 255, 0.45);
+  border-radius: 18px;
+  background: rgba(12, 28, 50, 0.96);
+  box-shadow: 0 0 35px rgba(0, 150, 255, 0.25);
+}
+
+#excelDownloadLoader .spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid rgba(255, 255, 255, 0.15);
+  border-top-color: #00c8ff;
+  border-right-color: #007acc;
+  border-radius: 50%;
+  animation: excelSpin 0.8s linear infinite;
+}
+
+#excelDownloadLoader p {
+  color: #00c8ff !important;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  margin: 15px 0 0;
+}
+
+#excelDownloadLoader .excel-progress {
+  width: 230px;
+  height: 7px;
+  margin-top: 16px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.12);
+}
+
+#excelDownloadLoader .excel-progress-bar {
+  width: 0%;
+  height: 100%;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #007acc, #00e5ff);
+  transition: width 0.2s ease;
+}
+
+#excelDownloadLoader .excel-progress-text {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #d8efff;
+}
+
+@keyframes excelSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* =========================================
+   INITIAL REPORT LOADER
+========================================= */
+
+.initial-report-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background:
+    radial-gradient(circle at center,
+      rgba(0, 122, 204, .22),
+      transparent 55%),
+    #07111f;
+
+  backdrop-filter: blur(20px);
+}
+
+.initial-loader-card {
+  width: min(90%, 480px);
+  padding: 35px 25px;
+  text-align: center;
+
+  border: 1px solid rgba(120, 210, 255, .35);
+  border-radius: 22px;
+
+  background: rgba(15, 35, 60, .75);
+
+  box-shadow:
+    0 0 35px rgba(0, 153, 255, .20),
+    inset 0 0 25px rgba(255,255,255,.04);
+}
+
+.initial-loader-logo img {
+  width: 85px;
+  height: 85px;
+  object-fit: contain;
+  border-radius: 15px;
+  margin-bottom: 15px;
+}
+
+.initial-loader-card h2 {
+  color: #70d5ff;
+  font-size: 16px;
+  letter-spacing: 1.5px;
+}
+
+.initial-loader-card p {
+  color: #a8cce8;
+  font-size: 11px;
+}
+
+.initial-spinner {
+  width: 55px;
+  height: 55px;
+  margin: 30px auto 20px;
+
+  border: 4px solid rgba(255,255,255,.12);
+  border-top: 4px solid #00bfff;
+  border-right: 4px solid #00bfff;
+  border-radius: 50%;
+
+  animation: initialSpin 1s linear infinite;
+}
+
+@keyframes initialSpin {
+  to { transform: rotate(360deg); }
+}
+
+.initial-loader-card h3 {
+  color: white;
+  font-size: 14px;
+}
+
+.initial-progress {
+  width: 100%;
+  height: 5px;
+  margin: 20px 0;
+
+  background: rgba(255,255,255,.12);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.initial-progress-bar {
+  width: 35%;
+  height: 100%;
+  background: #00bfff;
+  border-radius: 10px;
+
+  animation: initialProgress 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes initialProgress {
+  from { width: 15%; }
+  to { width: 95%; }
+}
+
+.initial-loader-card span {
+  color: #9bb8d0;
+  font-size: 11px;
+}
