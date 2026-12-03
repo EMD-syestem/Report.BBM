@@ -93,22 +93,10 @@ async function loadReport(options = {}) {
 
     console.log("REPORT BBM BERHASIL DIPERBARUI:", data.length, "baris");
 
-    // Periksa apakah filter sedang digunakan
-    const hasActiveFilter = [
-      "filterDateFrom",
-      "filterDateTo",
-      "filterNopol",
-      "filterDriver"
-    ].some((id) => {
-      return document.getElementById(id)?.value.trim();
-    });
-
-    // Pertahankan filter aktif
-    if (hasActiveFilter) {
-      applyFilter();
-    } else {
-      renderFilteredReport(window.reportData);
-    }
+    
+    // Tampilkan data terbaru tanpa menjalankan filter otomatis
+    // Filter hanya dijalankan melalui tombol Filter
+    renderFilteredReport(window.reportData);
 
     // Catat waktu pembaruan
     window.lastReportUpdate = new Date();
@@ -454,6 +442,7 @@ function renderFilteredReport(data) {
   console.log("Tiga kontainer report berhasil dirender:", data.length, "baris");
 }
 
+
 /* =========================================================
    FILTER TANGGAL
 ========================================================= */
@@ -466,7 +455,11 @@ function parseReportDate(value) {
   const match = text.match(/^(\d{4})-(\d{2})-(\d{2})$/);
 
   if (match) {
-    return new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+    return new Date(
+      Number(match[1]),
+      Number(match[2]) - 1,
+      Number(match[3])
+    );
   }
 
   const date = new Date(value);
@@ -475,13 +468,88 @@ function parseReportDate(value) {
 }
 
 /* =========================================================
-   FILTER REPORT
-   TANGGAL + NOPOL + DRIVER
+   AMBIL SELURUH DATA KHUSUS SAAT FILTER TANGGAL
+   TIDAK MENGUBAH window.reportData
 ========================================================= */
-function applyFilter() {
-  const dateFrom = document.getElementById("filterDateFrom")?.value;
+async function loadAllReportForFilter() {
+  try {
 
-  const dateTo = document.getElementById("filterDateTo")?.value;
+    const url =
+      window.REPORT_DATA_URL +
+      "?action=getalldata&t=" + Date.now();
+
+    const response = await fetch(url);
+
+    if (!response.ok) {
+      throw new Error("Gagal mengambil seluruh data");
+    }
+
+    const data = await response.json();
+
+    if (!Array.isArray(data)) {
+      throw new Error("Format data tidak valid");
+    }
+
+    return data;
+
+  } catch (error) {
+
+    console.error("Error mengambil seluruh data:", error);
+
+    alert("⚠️ Gagal mengambil seluruh data untuk filter tanggal.");
+
+    return null;
+  }
+}
+
+
+
+/* =========================================================
+   FILTER LOADING CONTROL
+========================================================= */
+
+function showFilterLoading(message) {
+
+  const overlay = document.getElementById("filterLoadingOverlay");
+  const text = document.getElementById("filterLoadingText");
+
+  if (text) {
+    text.textContent =
+      message || "Sedang mengambil seluruh data...";
+  }
+
+  if (overlay) {
+    overlay.classList.add("active");
+  } else {
+    console.error("Elemen filterLoadingOverlay tidak ditemukan!");
+  }
+}
+
+function hideFilterLoading() {
+
+  const overlay = document.getElementById("filterLoadingOverlay");
+
+  if (overlay) {
+    overlay.classList.remove("active");
+  }
+}
+
+
+/* =========================================================
+   FILTER REPORT
+   TANGGAL + NOPOL + DRIVER + LOADING
+========================================================= */
+
+async function applyFilter() {
+
+  // Cegah filter dijalankan berulang kali
+  if (window.isFilteringReport) return;
+
+  const dateFrom =
+    document.getElementById("filterDateFrom")?.value;
+
+  const dateTo =
+    document.getElementById("filterDateTo")?.value;
 
   const nopol =
     document.getElementById("filterNopol")?.value.trim().toLowerCase() || "";
@@ -489,7 +557,8 @@ function applyFilter() {
   const driver =
     document.getElementById("filterDriver")?.value.trim().toLowerCase() || "";
 
-  if (!window.reportData.length) {
+  if (!window.reportData || !window.reportData.length) {
+
     alert("⚠️ Data belum dimuat. Silakan klik Refresh Data terlebih dahulu.");
 
     return;
@@ -500,53 +569,143 @@ function applyFilter() {
   const toDate = dateTo ? parseReportDate(dateTo) : null;
 
   if (fromDate && toDate && fromDate > toDate) {
+
     alert("Tanggal Dari tidak boleh lebih besar dari tanggal Sampai.");
 
     return;
   }
 
-  const filtered = window.reportData.filter((row) => {
-    const rowDate = parseReportDate(row["Date"]);
+  // Aktifkan pengunci filter
+  window.isFilteringReport = true;
 
-    // Filter tanggal awal
-    const matchFrom = !fromDate || (rowDate && rowDate >= fromDate);
+  try {
 
-    // Filter tanggal akhir
-    const matchTo = !toDate || (rowDate && rowDate <= toDate);
+    /* ==========================================
+       TAMPILKAN LOADING
+    ========================================== */
 
-    // Filter nopol
-    const matchNopol =
-      !nopol ||
-      String(row["KRP-Nopol"] || "")
-        .toLowerCase()
-        .includes(nopol);
+    showFilterLoading(
+      dateFrom || dateTo
+        ? "Sedang mengambil seluruh data..."
+        : "Sedang memproses filter..."
+    );
 
-    // Filter driver
-    const matchDriver =
-      !driver ||
-      String(row["Driver"] || "")
-        .toLowerCase()
-        .includes(driver);
+    // Beri kesempatan browser menampilkan overlay
+    await new Promise(resolve => {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(resolve);
+      });
+    });
 
-    return matchFrom && matchTo && matchNopol && matchDriver;
-  });
+    /* ==========================================
+       SUMBER DATA
+       - Ada filter tanggal: getalldata
+       - Tanpa filter tanggal: reportData
+    ========================================== */
 
-  // Ketiga tabel diperbarui bersamaan
-  renderFilteredReport(filtered);
+    let sourceData = window.reportData;
 
-  console.log(
-    "Hasil filter:",
-    filtered.length,
-    "dari",
-    window.reportData.length,
-    "baris"
-  );
+    if (dateFrom || dateTo) {
+
+      const loadingText =
+        document.getElementById("filterLoadingText");
+
+      if (loadingText) {
+        loadingText.textContent =
+          "Mengambil seluruh riwayat data BBM...";
+      }
+
+      const allData = await loadAllReportForFilter();
+
+      if (!allData) return;
+
+      sourceData = allData;
+    }
+
+    /* ==========================================
+       UPDATE TEKS LOADING
+    ========================================== */
+
+    const loadingText =
+      document.getElementById("filterLoadingText");
+
+    if (loadingText) {
+      loadingText.textContent =
+        "Memproses dan menampilkan data report...";
+    }
+
+    /* ==========================================
+       PROSES FILTER
+    ========================================== */
+
+    const filtered = sourceData.filter((row) => {
+
+      const rowDate = parseReportDate(row["Date"]);
+
+      // Filter tanggal awal
+      const matchFrom =
+        !fromDate || (rowDate && rowDate >= fromDate);
+
+      // Filter tanggal akhir
+      const matchTo =
+        !toDate || (rowDate && rowDate <= toDate);
+
+      // Filter nopol
+      const matchNopol =
+        !nopol ||
+        String(row["KRP-Nopol"] || "")
+          .toLowerCase()
+          .includes(nopol);
+
+      // Filter driver
+      const matchDriver =
+        !driver ||
+        String(row["Driver"] || "")
+          .toLowerCase()
+          .includes(driver);
+
+      return matchFrom && matchTo && matchNopol && matchDriver;
+
+    });
+
+    /* ==========================================
+       UPDATE KETIGA TABEL
+    ========================================== */
+
+    renderFilteredReport(filtered);
+
+    console.log(
+      "Hasil filter:",
+      filtered.length,
+      "dari",
+      sourceData.length,
+      "baris"
+    );
+
+  } catch (error) {
+
+    console.error("Kesalahan filter report:", error);
+
+    alert("⚠️ Terjadi kesalahan saat memproses filter report.");
+
+  } finally {
+
+    /* ==========================================
+       TUTUP LOADING
+    ========================================== */
+
+    hideFilterLoading();
+
+    window.isFilteringReport = false;
+
+  }
 }
 
 /* =========================================================
    RESET FILTER
 ========================================================= */
 function resetFilter() {
+
   const fields = [
     "filterDateFrom",
     "filterDateTo",
@@ -555,14 +714,16 @@ function resetFilter() {
   ];
 
   fields.forEach((id) => {
+
     const element = document.getElementById(id);
 
     if (element) {
       element.value = "";
     }
+
   });
 
-  // Tampilkan kembali semua data
+  // Tampilkan kembali data terbaru dari getmonthlydata
   renderFilteredReport(window.reportData);
 }
 
