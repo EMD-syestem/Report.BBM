@@ -1,3 +1,4 @@
+
 /* =========================================
    FRAME ATAS REPORT - GLASSMORPHISM 3D
 ========================================= */
@@ -1072,5 +1073,123 @@ body::after {
 
 .initial-loader-card span {
   color: #9bb8d0;
+  font-size: 11px;
+}
+
+
+/* =========================================================
+   LOADING FILTER REPORT BBM
+========================================================= */
+
+.filter-loading-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 9999999 !important;
+
+  display: none !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  visibility: visible !important;
+  opacity: 1 !important;
+
+  background: rgba(3, 9, 20, 0.82);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+}
+
+.filter-loading-overlay.active {
+  display: flex !important;
+}
+
+.filter-loading-card {
+  width: min(360px, 88%);
+  padding: 28px 24px;
+  box-sizing: border-box;
+
+  text-align: center;
+
+  border: 1px solid rgba(120, 210, 255, 0.4);
+  border-radius: 18px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(18, 39, 65, 0.97),
+    rgba(5, 15, 31, 0.98)
+  );
+
+  box-shadow:
+    0 0 30px rgba(0, 170, 255, 0.18),
+    inset 0 0 20px rgba(255, 255, 255, 0.035);
+}
+
+.filter-loading-spinner {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 18px;
+
+  border: 4px solid rgba(255, 255, 255, 0.12);
+  border-top-color: #25c7ff;
+  border-right-color: #25c7ff;
+
+  border-radius: 50%;
+
+  animation: filterSpin 0.8s linear infinite;
+}
+
+@keyframes filterSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.filter-loading-card h3 {
+  margin: 0 0 10px;
+  color: #66d9ff;
+  font-size: 16px;
+  letter-spacing: 1.5px;
+}
+
+.filter-loading-card p {
+  color: #e5f5ff;
+  font-size: 13px;
+  margin: 0 0 18px;
+}
+
+.filter-loading-progress {
+  height: 5px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.filter-loading-progress div {
+  width: 40%;
+  height: 100%;
+  border-radius: 10px;
+
+  background: linear-gradient(
+    90deg,
+    #00aaff,
+    #65e5ff
+  );
+
+  animation: filterProgress 1.3s ease-in-out infinite;
+}
+
+@keyframes filterProgress {
+  0% {
+    transform: translateX(-110%);
+  }
+
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+.filter-loading-card span {
+  display: block;
+  margin-top: 15px;
+  color: #9bb8cc;
   font-size: 11px;
 }
