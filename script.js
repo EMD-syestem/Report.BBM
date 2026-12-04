@@ -93,10 +93,12 @@ async function loadReport(options = {}) {
 
     console.log("REPORT BBM BERHASIL DIPERBARUI:", data.length, "baris");
 
-    
-    // Tampilkan data terbaru tanpa menjalankan filter otomatis
-    // Filter hanya dijalankan melalui tombol Filter
-    renderFilteredReport(window.reportData);
+    // Pertahankan tampilan hasil filter saat auto-refresh
+    if (!window.isReportFilterActive) {
+      renderFilteredReport(window.reportData);
+    } else {
+      console.log("Filter aktif: tampilan hasil filter dipertahankan.");
+    }
 
     // Catat waktu pembaruan
     window.lastReportUpdate = new Date();
@@ -442,7 +444,6 @@ function renderFilteredReport(data) {
   console.log("Tiga kontainer report berhasil dirender:", data.length, "baris");
 }
 
-
 /* =========================================================
    FILTER TANGGAL
 ========================================================= */
@@ -455,11 +456,7 @@ function parseReportDate(value) {
   const match = text.match(/^(\d{4})-(\d{2})-(\d{2})$/);
 
   if (match) {
-    return new Date(
-      Number(match[1]),
-      Number(match[2]) - 1,
-      Number(match[3])
-    );
+    return new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
   }
 
   const date = new Date(value);
@@ -473,10 +470,7 @@ function parseReportDate(value) {
 ========================================================= */
 async function loadAllReportForFilter() {
   try {
-
-    const url =
-      window.REPORT_DATA_URL +
-      "?action=getalldata&t=" + Date.now();
+    const url = window.REPORT_DATA_URL + "?action=getalldata&t=" + Date.now();
 
     const response = await fetch(url);
 
@@ -491,9 +485,7 @@ async function loadAllReportForFilter() {
     }
 
     return data;
-
   } catch (error) {
-
     console.error("Error mengambil seluruh data:", error);
 
     alert("⚠️ Gagal mengambil seluruh data untuk filter tanggal.");
@@ -502,20 +494,16 @@ async function loadAllReportForFilter() {
   }
 }
 
-
-
 /* =========================================================
    FILTER LOADING CONTROL
 ========================================================= */
 
 function showFilterLoading(message) {
-
   const overlay = document.getElementById("filterLoadingOverlay");
   const text = document.getElementById("filterLoadingText");
 
   if (text) {
-    text.textContent =
-      message || "Sedang mengambil seluruh data...";
+    text.textContent = message || "Sedang mengambil seluruh data...";
   }
 
   if (overlay) {
@@ -526,7 +514,6 @@ function showFilterLoading(message) {
 }
 
 function hideFilterLoading() {
-
   const overlay = document.getElementById("filterLoadingOverlay");
 
   if (overlay) {
@@ -534,22 +521,18 @@ function hideFilterLoading() {
   }
 }
 
-
 /* =========================================================
    FILTER REPORT
    TANGGAL + NOPOL + DRIVER + LOADING
 ========================================================= */
 
 async function applyFilter() {
-
   // Cegah filter dijalankan berulang kali
   if (window.isFilteringReport) return;
 
-  const dateFrom =
-    document.getElementById("filterDateFrom")?.value;
+  const dateFrom = document.getElementById("filterDateFrom")?.value;
 
-  const dateTo =
-    document.getElementById("filterDateTo")?.value;
+  const dateTo = document.getElementById("filterDateTo")?.value;
 
   const nopol =
     document.getElementById("filterNopol")?.value.trim().toLowerCase() || "";
@@ -558,7 +541,6 @@ async function applyFilter() {
     document.getElementById("filterDriver")?.value.trim().toLowerCase() || "";
 
   if (!window.reportData || !window.reportData.length) {
-
     alert("⚠️ Data belum dimuat. Silakan klik Refresh Data terlebih dahulu.");
 
     return;
@@ -569,7 +551,6 @@ async function applyFilter() {
   const toDate = dateTo ? parseReportDate(dateTo) : null;
 
   if (fromDate && toDate && fromDate > toDate) {
-
     alert("Tanggal Dari tidak boleh lebih besar dari tanggal Sampai.");
 
     return;
@@ -579,7 +560,6 @@ async function applyFilter() {
   window.isFilteringReport = true;
 
   try {
-
     /* ==========================================
        TAMPILKAN LOADING
     ========================================== */
@@ -591,7 +571,7 @@ async function applyFilter() {
     );
 
     // Beri kesempatan browser menampilkan overlay
-    await new Promise(resolve => {
+    await new Promise((resolve) => {
       requestAnimationFrame(() => {
         requestAnimationFrame(resolve);
       });
@@ -606,13 +586,10 @@ async function applyFilter() {
     let sourceData = window.reportData;
 
     if (dateFrom || dateTo) {
-
-      const loadingText =
-        document.getElementById("filterLoadingText");
+      const loadingText = document.getElementById("filterLoadingText");
 
       if (loadingText) {
-        loadingText.textContent =
-          "Mengambil seluruh riwayat data BBM...";
+        loadingText.textContent = "Mengambil seluruh riwayat data BBM...";
       }
 
       const allData = await loadAllReportForFilter();
@@ -626,12 +603,10 @@ async function applyFilter() {
        UPDATE TEKS LOADING
     ========================================== */
 
-    const loadingText =
-      document.getElementById("filterLoadingText");
+    const loadingText = document.getElementById("filterLoadingText");
 
     if (loadingText) {
-      loadingText.textContent =
-        "Memproses dan menampilkan data report...";
+      loadingText.textContent = "Memproses dan menampilkan data report...";
     }
 
     /* ==========================================
@@ -639,16 +614,13 @@ async function applyFilter() {
     ========================================== */
 
     const filtered = sourceData.filter((row) => {
-
       const rowDate = parseReportDate(row["Date"]);
 
       // Filter tanggal awal
-      const matchFrom =
-        !fromDate || (rowDate && rowDate >= fromDate);
+      const matchFrom = !fromDate || (rowDate && rowDate >= fromDate);
 
       // Filter tanggal akhir
-      const matchTo =
-        !toDate || (rowDate && rowDate <= toDate);
+      const matchTo = !toDate || (rowDate && rowDate <= toDate);
 
       // Filter nopol
       const matchNopol =
@@ -665,15 +637,20 @@ async function applyFilter() {
           .includes(driver);
 
       return matchFrom && matchTo && matchNopol && matchDriver;
-
     });
 
     /* ==========================================
-       UPDATE KETIGA TABEL
-    ========================================== */
+   SIMPAN DAN TAMPILKAN HASIL FILTER
+========================================== */
 
-    renderFilteredReport(filtered);
+    // Tandai bahwa tampilan sedang menggunakan filter
+    window.isReportFilterActive = true;
 
+    // Simpan hasil filter
+    window.filteredReportData = filtered;
+
+    // Tampilkan hasil filter
+    renderFilteredReport(window.filteredReportData);
     console.log(
       "Hasil filter:",
       filtered.length,
@@ -681,15 +658,11 @@ async function applyFilter() {
       sourceData.length,
       "baris"
     );
-
   } catch (error) {
-
     console.error("Kesalahan filter report:", error);
 
     alert("⚠️ Terjadi kesalahan saat memproses filter report.");
-
   } finally {
-
     /* ==========================================
        TUTUP LOADING
     ========================================== */
@@ -697,7 +670,6 @@ async function applyFilter() {
     hideFilterLoading();
 
     window.isFilteringReport = false;
-
   }
 }
 
@@ -705,7 +677,6 @@ async function applyFilter() {
    RESET FILTER
 ========================================================= */
 function resetFilter() {
-
   const fields = [
     "filterDateFrom",
     "filterDateTo",
@@ -714,17 +685,23 @@ function resetFilter() {
   ];
 
   fields.forEach((id) => {
-
     const element = document.getElementById(id);
 
     if (element) {
       element.value = "";
     }
-
   });
 
-  // Tampilkan kembali data terbaru dari getmonthlydata
+  // Matikan status filter
+  window.isReportFilterActive = false;
+
+  // Hapus hasil filter sebelumnya
+  window.filteredReportData = [];
+
+  // Tampilkan kembali data bulanan terbaru
   renderFilteredReport(window.reportData);
+
+  console.log("Filter direset. Data bulanan terbaru ditampilkan.");
 }
 
 document.addEventListener("DOMContentLoaded", () => {
