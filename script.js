@@ -1,3 +1,61 @@
+
+/* =========================================
+   DIAGNOSTIK DATA SUPABASE REPORT
+========================================= */
+
+async function testReportSupabase() {
+
+  console.log("========== DIAGNOSTIK REPORT BBM ==========");
+
+  // TES 1: Ambil 5 data terbaru tanpa filter tanggal
+  const { data: sample, error: errorSample } =
+    await supabaseClient
+      .from("transaksi_bbm")
+      .select("id, tanggal, driver, krp_nopol")
+      .order("id", { ascending: false })
+      .limit(5);
+
+  console.log("TES 1 - DATA TANPA FILTER:", sample);
+  console.log("TES 1 - ERROR:", errorSample);
+
+  // TES 2: Hitung data bulan berjalan
+  const now = new Date();
+
+  const startDate = [
+    now.getFullYear(),
+    String(now.getMonth() + 1).padStart(2, "0"),
+    "01"
+  ].join("-");
+
+  const tomorrow = new Date(
+    now.getFullYear(),
+    now.getMonth(),
+    now.getDate() + 1
+  );
+
+  const endDate = [
+    tomorrow.getFullYear(),
+    String(tomorrow.getMonth() + 1).padStart(2, "0"),
+    String(tomorrow.getDate()).padStart(2, "0")
+  ].join("-");
+
+  const { data: monthly, error: errorMonthly } =
+    await supabaseClient
+      .from("transaksi_bbm")
+      .select("id, tanggal")
+      .gte("tanggal", startDate)
+      .lt("tanggal", endDate)
+      .limit(10);
+
+  console.log("TES 2 - DATA BULAN BERJALAN:", monthly);
+  console.log("TES 2 - ERROR:", errorMonthly);
+
+  console.log("========== SELESAI DIAGNOSTIK ==========");
+}
+
+testReportSupabase();
+
+
 /* =========================================
    SUPABASE CONNECTION - REPORT BBM
 ========================================= */
