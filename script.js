@@ -1,16 +1,25 @@
-/* =========================================================
-   REPORT DATA BBM - DATABASE A:R
-   SUMBER: GOOGLE APPS SCRIPT
-========================================================= */
+/* =========================================
+   SUPABASE CONNECTION - REPORT BBM
+========================================= */
 
-window.REPORT_DATA_URL =
-  "https://script.google.com/macros/s/AKfycbwjtytxeYgaHbdowGoX7FpgBHheFt5jM-jP5N71CUdFgK74PoY68gepkZQx2rvHnRiNUw/exec";
+const SUPABASE_URL = "https://nwtwluzbgsjdobjywest.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_Xtwe8a9UKmcNNTfZin1-rw_eSU39rEY";
+
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+console.log("SUPABASE REPORT BBM BERHASIL DIINISIALISASI");
+/* =========================================================
+   REPORT DATA BBM - SUPABASE
+   SUMBER: TABEL transaksi_bbm
+========================================================= */
 
 window.reportData = window.reportData || [];
 
 /* =========================================================
    LOADER REPORT
 ========================================================= */
+
 function getReportLoader() {
   let loader = document.getElementById("loadReportLoader");
 
@@ -44,7 +53,113 @@ function getReportLoader() {
 }
 
 /* =========================================================
-   LOAD REPORT BBM - AUTO + MANUAL REFRESH
+   KONVERSI DATA SUPABASE KE FORMAT REPORT
+========================================================= */
+
+function mapSupabaseReport(row) {
+  return {
+    ID: row.id,
+    Date: row.tanggal,
+    Fungsi: row.fungsi,
+    WKP: row.wkp,
+    Discription: row.discription,
+
+    Driver: row.driver,
+    "KRP-Nopol": row.krp_nopol,
+
+    "KM awal": row.km_awal,
+    "KM akhir": row.km_akhir,
+    "Real perjalanan": row.real_perjalanan,
+
+    "Rasio BBM (L)": row.rasio_bbm,
+    "QTY (L)": row.qty,
+    "Create reservation": row.create_reservation,
+    "Rasio BBM terinput": row.rasio_bbm_terinput,
+
+    "Jam submit data": row.jam_submit_data,
+    "Jam update data": row.jam_update_data,
+
+    "Tempat Pengisian": row.tempat_pengisian,
+    "Foto KM": row.foto_km,
+    "Foto Bukti": row.foto_bukti
+  };
+}
+
+/* =========================================================
+   AMBIL DATA SUPABASE
+   BULAN BERJALAN: TANGGAL 1 SAMPAI HARI INI
+========================================================= */
+
+async function fetchSupabaseReportData(monthOnly = true) {
+  const pageSize = 1000;
+  let allRows = [];
+  let from = 0;
+
+  // Tanggal lokal hari ini
+  const now = new Date();
+
+  // Tanggal 1 bulan berjalan
+  const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
+
+  // Batas akhir = besok (eksklusif)
+  const tomorrow = new Date(
+    now.getFullYear(),
+    now.getMonth(),
+    now.getDate() + 1
+  );
+
+  function formatLocalDate(date) {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+  }
+
+  const startDate = formatLocalDate(monthStart);
+  const endDate = formatLocalDate(tomorrow);
+
+  console.log("PERIODE REPORT BBM:", startDate, "sampai", formatLocalDate(now));
+
+  while (true) {
+    let query = supabaseClient
+      .from("transaksi_bbm")
+      .select("*")
+      .order("id", { ascending: true })
+      .range(from, from + pageSize - 1);
+
+    // Report utama: tanggal 1 sampai hari ini
+    if (monthOnly) {
+      query = query.gte("tanggal", startDate).lt("tanggal", endDate);
+    }
+
+    const { data, error } = await query;
+
+    if (error) {
+      console.error("SUPABASE REPORT ERROR:", error);
+      throw error;
+    }
+
+    if (!data || data.length === 0) {
+      break;
+    }
+
+    allRows = allRows.concat(data);
+
+    console.log("Data Supabase berhasil diambil:", allRows.length, "baris");
+
+    if (data.length < pageSize) {
+      break;
+    }
+
+    from += pageSize;
+  }
+
+  return allRows.map(mapSupabaseReport);
+}
+
+/* =========================================================
+   LOAD REPORT BBM - SUPABASE
    INITIAL LOADER + SILENT AUTO REFRESH
 ========================================================= */
 
@@ -61,31 +176,26 @@ async function loadReport(options = {}) {
 
   window.__REPORT_LOADING__ = true;
 
+  // Periksa koneksi Supabase
+  if (typeof supabaseClient === "undefined" || !supabaseClient) {
+    console.error("SUPABASE CLIENT BELUM TERSEDIA!");
+    window.__REPORT_LOADING__ = false;
+    return;
+  }
+
   const loader = getReportLoader();
 
-  // Loader kecil untuk refresh manual
+  // Loader untuk refresh manual
   if (!silent) {
     loader.style.display = "flex";
   }
 
   try {
-    // Ambil data terbaru dari Google Sheets
-    const url =
-      window.REPORT_DATA_URL + "?action=getmonthlydata&t=" + Date.now();
-
-    const response = await fetch(url, {
-      method: "GET",
-      cache: "no-store"
-    });
-
-    if (!response.ok) {
-      throw new Error("HTTP Error: " + response.status);
-    }
-
-    const data = await response.json();
+    // Ambil data terbaru dari Supabase
+    const data = await fetchSupabaseReportData(true);
 
     if (!Array.isArray(data)) {
-      throw new Error(data?.message || "Format data dari server tidak valid.");
+      throw new Error("Format data Supabase tidak valid.");
     }
 
     // Simpan data terbaru
@@ -93,9 +203,14 @@ async function loadReport(options = {}) {
 
     console.log("REPORT BBM BERHASIL DIPERBARUI:", data.length, "baris");
 
-    // Pertahankan tampilan hasil filter saat auto-refresh
+    // Pertahankan tampilan hasil filter
     if (!window.isReportFilterActive) {
       renderFilteredReport(window.reportData);
+
+      // Sinkronkan tinggi baris
+      if (typeof syncTableRowHeights === "function") {
+        requestAnimationFrame(syncTableRowHeights);
+      }
     } else {
       console.log("Filter aktif: tampilan hasil filter dipertahankan.");
     }
@@ -105,11 +220,18 @@ async function loadReport(options = {}) {
 
     console.log("Report BBM berhasil ditampilkan.");
   } catch (error) {
-    console.error("Gagal memuat Report BBM:", error);
+    console.error("GAGAL MEMUAT REPORT BBM:");
 
-    // Pertahankan data lama jika refresh gagal
+    console.error("Nama Error:", error?.name);
+    console.error("Pesan Error:", error?.message);
+    console.error("Kode Error:", error?.code);
+    console.error("Detail Error:", error?.details);
+    console.error("Hint Error:", error?.hint);
+
+    console.error("Objek Error Lengkap:", error);
+
     if (!silent && !window.reportData.length) {
-      showReportError("Gagal memuat data. Periksa koneksi atau Apps Script.");
+      showReportError("Gagal memuat data Supabase. Periksa Console.");
     }
   } finally {
     window.__REPORT_LOADING__ = false;
@@ -119,7 +241,7 @@ async function loadReport(options = {}) {
       loader.style.display = "none";
     }
 
-    // Sembunyikan loader awal setelah pemuatan pertama
+    // Sembunyikan loader awal
     const initialLoader = document.getElementById("initialReportLoader");
 
     if (initialLoader) {
@@ -141,11 +263,11 @@ async function loadReport(options = {}) {
   function startReportAuto() {
     console.log("Report BBM: Menunggu 5 detik...");
 
-    // Load pertama dengan loader awal
+    // Load pertama
     setTimeout(async () => {
       await loadReport();
 
-      // Refresh otomatis setiap 30 detik
+      // Auto refresh setiap 30 detik
       window.__REPORT_AUTO_REFRESH_TIMER__ = setInterval(() => {
         if (document.visibilityState !== "visible") {
           return;
@@ -465,30 +587,20 @@ function parseReportDate(value) {
 }
 
 /* =========================================================
-   AMBIL SELURUH DATA KHUSUS SAAT FILTER TANGGAL
-   TIDAK MENGUBAH window.reportData
+   AMBIL SELURUH DATA SUPABASE UNTUK FILTER TANGGAL
 ========================================================= */
+
 async function loadAllReportForFilter() {
   try {
-    const url = window.REPORT_DATA_URL + "?action=getalldata&t=" + Date.now();
+    const data = await fetchSupabaseReportData(false);
 
-    const response = await fetch(url);
-
-    if (!response.ok) {
-      throw new Error("Gagal mengambil seluruh data");
-    }
-
-    const data = await response.json();
-
-    if (!Array.isArray(data)) {
-      throw new Error("Format data tidak valid");
-    }
+    console.log("SELURUH RIWAYAT REPORT:", data.length, "baris");
 
     return data;
   } catch (error) {
-    console.error("Error mengambil seluruh data:", error);
+    console.error("Gagal mengambil seluruh data Supabase:", error);
 
-    alert("⚠️ Gagal mengambil seluruh data untuk filter tanggal.");
+    alert("⚠️ Gagal mengambil seluruh data dari Supabase.");
 
     return null;
   }
