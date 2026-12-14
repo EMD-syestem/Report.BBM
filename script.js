@@ -1,13 +1,24 @@
+/* =========================================
+   SUPABASE CONNECTION - REPORT BBM
+========================================= */
+
+const SUPABASE_URL = "https://nwtwluzbgsjdobjywest.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_Xtwe8a9UKmcNNTfZin1-rw_eSU39rEY";
+
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+console.log("SUPABASE REPORT BBM BERHASIL DIINISIALISASI");
+
 
 /* =========================================
-   DIAGNOSTIK DATA SUPABASE REPORT
+   DIAGNOSTIK KONEKSI SUPABASE REPORT
 ========================================= */
 
 async function testReportSupabase() {
-
   console.log("========== DIAGNOSTIK REPORT BBM ==========");
 
-  // TES 1: Ambil 5 data terbaru tanpa filter tanggal
+  // TES 1: Ambil data tanpa filter tanggal
   const { data: sample, error: errorSample } =
     await supabaseClient
       .from("transaksi_bbm")
@@ -18,7 +29,7 @@ async function testReportSupabase() {
   console.log("TES 1 - DATA TANPA FILTER:", sample);
   console.log("TES 1 - ERROR:", errorSample);
 
-  // TES 2: Hitung data bulan berjalan
+  // TES 2: Ambil data bulan berjalan
   const now = new Date();
 
   const startDate = [
@@ -53,20 +64,9 @@ async function testReportSupabase() {
   console.log("========== SELESAI DIAGNOSTIK ==========");
 }
 
+// Jalankan setelah Supabase diinisialisasi
 testReportSupabase();
 
-
-/* =========================================
-   SUPABASE CONNECTION - REPORT BBM
-========================================= */
-
-const SUPABASE_URL = "https://nwtwluzbgsjdobjywest.supabase.co";
-
-const SUPABASE_KEY = "sb_publishable_Xtwe8a9UKmcNNTfZin1-rw_eSU39rEY";
-
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-console.log("SUPABASE REPORT BBM BERHASIL DIINISIALISASI");
 /* =========================================================
    REPORT DATA BBM - SUPABASE
    SUMBER: TABEL transaksi_bbm
