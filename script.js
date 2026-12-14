@@ -8,17 +8,9 @@ const SUPABASE_KEY = "sb_publishable_Xtwe8a9UKmcNNTfZin1-rw_eSU39rEY";
 
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-console.log("SUPABASE REPORT BBM BERHASIL DIINISIALISASI");
-
-
-/* =========================================
-   DIAGNOSTIK KONEKSI SUPABASE REPORT
-========================================= */
-
 async function testReportSupabase() {
   console.log("========== DIAGNOSTIK REPORT BBM ==========");
 
-  // TES 1: Ambil data tanpa filter tanggal
   const { data: sample, error: errorSample } =
     await supabaseClient
       .from("transaksi_bbm")
@@ -29,14 +21,8 @@ async function testReportSupabase() {
   console.log("TES 1 - DATA TANPA FILTER:", sample);
   console.log("TES 1 - ERROR:", errorSample);
 
-  // TES 2: Ambil data bulan berjalan
   const now = new Date();
-
-  const startDate = [
-    now.getFullYear(),
-    String(now.getMonth() + 1).padStart(2, "0"),
-    "01"
-  ].join("-");
+  const startDate = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-01`;
 
   const tomorrow = new Date(
     now.getFullYear(),
@@ -44,11 +30,7 @@ async function testReportSupabase() {
     now.getDate() + 1
   );
 
-  const endDate = [
-    tomorrow.getFullYear(),
-    String(tomorrow.getMonth() + 1).padStart(2, "0"),
-    String(tomorrow.getDate()).padStart(2, "0")
-  ].join("-");
+  const endDate = `${tomorrow.getFullYear()}-${String(tomorrow.getMonth() + 1).padStart(2, "0")}-${String(tomorrow.getDate()).padStart(2, "0")}`;
 
   const { data: monthly, error: errorMonthly } =
     await supabaseClient
@@ -64,8 +46,10 @@ async function testReportSupabase() {
   console.log("========== SELESAI DIAGNOSTIK ==========");
 }
 
-// Jalankan setelah Supabase diinisialisasi
 testReportSupabase();
+
+console.log("SUPABASE REPORT BBM BERHASIL DIINISIALISASI");
+
 
 /* =========================================================
    REPORT DATA BBM - SUPABASE
