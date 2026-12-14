@@ -1311,5 +1311,3 @@ function syncTableRowHeights() {
   }
 }
 
-// Panggil fungsi ini SETIAP KALI data tabel selesai dimuat
-// (Tambahkan kode ini di akhir fungsi loadReport() atau applyFilter() Anda)
