@@ -401,6 +401,7 @@ function formatReportTime(value) {
 /* =========================================================
    MEMBUAT CELL FOTO
 ========================================================= */
+
 function createReportPhotoCell(value) {
   const td = document.createElement("td");
 
@@ -410,13 +411,12 @@ function createReportPhotoCell(value) {
         📷 Tidak ada foto
       </span>
     `;
-
     return td;
   }
 
   const originalURL = value.trim();
 
-  // Cari ID file Google Drive
+  // Ambil ID file Google Drive
   const patterns = [
     /\/d\/([a-zA-Z0-9_-]{10,})/,
     /[?&]id=([a-zA-Z0-9_-]{10,})/,
@@ -434,27 +434,23 @@ function createReportPhotoCell(value) {
     }
   }
 
+  // URL gambar langsung
   const photoURL = fileId
-    ? `https://lh3.googleusercontent.com/d/${fileId}=s220`
+    ? `https://lh3.googleusercontent.com/d/${fileId}=w1000`
     : originalURL;
 
-  const linkURL = fileId
-    ? `https://drive.google.com/file/d/${fileId}/view`
-    : originalURL;
-
+  // Link klik diarahkan ke gambar langsung
   const link = document.createElement("a");
-
-  link.href = linkURL;
+  link.href = photoURL;
   link.target = "_blank";
   link.rel = "noopener noreferrer";
 
   const img = document.createElement("img");
-
   img.src = photoURL;
   img.loading = "lazy";
   img.alt = "Foto BBM";
 
-  // Simpan informasi foto untuk proses download Excel
+  // Simpan URL untuk Excel
   img.dataset.originalUrl = originalURL;
   img.dataset.displayUrl = photoURL;
   img.dataset.driveId = fileId;
@@ -469,7 +465,8 @@ function createReportPhotoCell(value) {
     this.onerror = null;
 
     if (fileId) {
-      this.src = `https://drive.google.com/thumbnail?id=${fileId}&sz=w220`;
+      this.src =
+        `https://drive.google.com/thumbnail?id=${fileId}&sz=w600`;
     } else {
       this.style.display = "none";
       td.innerHTML = `
